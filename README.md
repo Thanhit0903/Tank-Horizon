@@ -1,72 +1,51 @@
-# Một dự án thật (PRO230) - Đồ án Tốt nghiệp - Ngọt_SD1803
+# Tank Horizon
 
-## ⚠ DO NOT COMMIT TO MAIN BRANCH (team notice) ⚠
-- <img src="https://cdn.discordapp.com/emojis/1212816364461363210.webp?size=128">
-- Tank Horizon là một tựa game tương tự "Tank Trouble" hay "A Z" nhưng tất nhiên là hay hơn chúng
+A multiplayer tank game for the browser, inspired by Tank Trouble. Two to four players share a room and fight on a randomly generated map.
 
-# Tank Horizon (Website - Competitive Game)
+Team graduation project (course PRO230) at FPT Polytechnic, built from March to July 2025.
 
-- Tank Horizon là tựa game IO site được lấy cảm hứng từ tựa game Tank Trouble nhưng là phiên bản chơi multiplayer và không thể chơi offline hoặc local trong máy chủ người chơi
+## Features
 
-# Công nghệ
-- Tank Horizon sử dụng công nghệ TypeScript, SocketIO, SQL Server (SSMS) để cấu hình chính, trong đó socketIO đảm bảo vấn đề Network và TypeScript giúp tránh bớt các vấn đề lỗi
-- Ngoài ra SQL Server được sử dụng để lưu LeaderBoard, xếp hạng người chơi trên toàn thế giới
-- PhaserJS, Engine được sử dụng để làm game
+- Create a room, join by room ID, or join an open room automatically
+- Up to four players per room, plus a spectator mode
+- Random maps on a 10 x 10 grid
+- Power-ups and bombs during a match
+- Remove a player from a room
+- Match results and player ranking stored in SQL Server
 
-# Chức năng
-- Map được random ngẫu nhiên
-- Xe tăng được chọn theo 4 màu ngẫu nhiên từ CLient, Player không được phép chọn màu xe tăng
-- Game chỉ chơi được nhiều người chơi với tối đa 1 phòng 4 người chơi, có thể có 2 người chơi hoặc 3 người chơi tùy chọn
-- Giới hạn tối đa bắn 5 viên đạn chờ lượt đạn hết thì coi như xe tăng lên đạn
-- Hệ thống sẽ ghi tên người chơi vào Database để ghi lên Top Score 
-- Khi người chơi nào đạt được 1000 điểm người chơi đó sẽ chiến thắng và sau đó tính top cho các điểm còn lại
-- Game rất cơ bản, gồm 4 loại hình giao diện:
-1. Main Menu:
-- Play:
-    + Mode Selection: 
-        + Create room
-            + Map selection:
-                + Rỗng
-                + Map ngẫu nhiên
-                
-                -> Join Waiting room
-                
-                    If Ready <-
+## Tech
 
-                    -> Join Map
+| Part | Used |
+|---|---|
+| Game client | Phaser, HTML, CSS, JavaScript |
+| Game server | TypeScript, Express, Socket.IO |
+| Database | SQL Server |
+| Separate REST API (`OpenAPI/`) | Java, Maven |
 
-                    else <-
+## Run it locally
 
-                    waitng room...
-        + Join room
-            + Tự join ngẫu nhiên
-            + Join bằng ID tất cả trong 1 form
+You need Node.js.
 
-                -> Join Waiting room
+```bash
+npm install
+npm install --no-save typescript
+npm run d
+```
 
-                    If Ready <-
+Then open http://localhost:8080.
 
-                    -> Join Map
+The pages load without a database. To save scores, run SQL Server on `localhost:1433`, set the login in `src/server/dbconfig.ts`, and create the `Player`, `Matchs` and `MatchResult` tables. The repository does not include a script for these tables.
 
-                    else <-
+## My part
 
-                    waitng room...
-        + Spectator
-            + Nhập ID phòng và xem với chế độ khán giả
-                
-                If wating_room <--
+I worked on the web interface: page layout, styling, images and animation, and connecting the interface to the game. I also added the option to remove a player from a room. My commits are listed under [Nguyen Tien Thanh](https://github.com/Thanhit0903/Tank-Horizon/commits/main/?author=Thanhit0903).
 
-                -> Display it
+## Team
 
-                If Game in progress <---
+Names as they appear in the commit history: Tran Hai Nam, Nguyen Tien Thanh, Quan Tran, Nguyen Tuan Tai, Long Hoang, alterGolden, Tucpmh, FoobAB.
 
-                -> Display it
+This is my fork. The team's original repository is linked at the top of this page.
 
-2. Setting
-- Keybind: default là các key gồm phím điều hướng và phím space để bắn đạn
-> Keybind sẽ được lưu vào browser storage
+## License
 
-- Âm thanh: Điều chỉnh âm lượng (Optional, tôi nên add không?)
-
-3. Credit
-- 1 Tab display những người đã đóng góp trong dự án này
+[MIT](LICENSE)
