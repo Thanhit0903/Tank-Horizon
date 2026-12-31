@@ -1,8 +1,8 @@
 # Tank Horizon
 
-A multiplayer tank game for the browser, inspired by Tank Trouble. Two to four players share a room and fight on a randomly generated map.
+A multiplayer tank game for the browser, inspired by Tank Trouble. Up to four players share a room and fight on a randomly generated map.
 
-Team graduation project (course PRO230) at FPT Polytechnic, built from March to July 2025.
+Team project (course PRO230) at FPT Polytechnic, built in March and April 2025.
 
 ## Features
 
